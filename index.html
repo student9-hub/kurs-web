@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сайт у розробці — Всі можливості AI для роботи</title>
+  <meta name="description" content="Всі можливості AI для роботи: реальні задачі та їхні рішення. Курс для дітей 14–18 років. Сайт у розробці.">
+  <style>
+    /* tokens: стиль «Термінал», темна тема (завжди) */
+    :root {
+      --c-bg: #121512;
+      --c-surface: #1A1E1A;
+      --c-text: #E8ECE6;
+      --c-text-muted: #A9B2A7;
+      --c-accent: #5FD07F;
+      --c-border: #5E685E;
+      --font-head: "Unbounded", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--c-bg);
+      color: var(--c-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: 2px;
+      padding: 32px 20px;
+    }
+    .prompt {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--c-text-muted);
+      margin: 0 0 16px;
+    }
+    .prompt span { color: var(--c-accent); }
+    h1 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: clamp(24px, 6vw, 40px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      overflow-wrap: break-word;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--c-text-muted);
+      margin: 0 0 16px;
+    }
+    .description {
+      margin: 0 0 32px;
+      max-width: 60ch;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--c-accent);
+      border: 1px solid var(--c-accent);
+      border-radius: 2px;
+      padding: 8px 12px;
+      margin: 0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      background: var(--c-accent);
+      color: var(--c-bg);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .link:hover { background: #8AF0AC; }
+    .link:focus-visible { outline: 2px dashed var(--c-text); outline-offset: 3px; }
+    @media (min-width: 768px) {
+      main { padding: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="prompt" aria-hidden="true"><span>&gt;</span> course --status</p>
+    <h1>Всі можливості AI для роботи: реальні задачі та їхні рішення</h1>
+    <p class="subtitle">Курс для дітей 14–18 років</p>
+    <p class="description">Курс навчає практично працювати з ChatGPT, Codex і Gemini: писати сильні промти, користуватися агентами та застосовувати ШІ, щоб полегшити навчання й повсякденні справи. Уроки можна повторити після онлайн-заняття з викладачем або пройти самостійно, а практикуватися — у власних акаунтах.</p>
+    <div class="actions">
+      <a class="link" href="program.html"><span aria-hidden="true">&gt;</span> Програма курсу</a>
+      <p class="status" role="status"><span aria-hidden="true">●</span> Сайт у розробці</p>
+    </div>
+  </main>
+</body>
+</html>
