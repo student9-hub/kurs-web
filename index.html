@@ -1,120 +1,103 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сайт у розробці — Всі можливості AI для роботи</title>
-  <meta name="description" content="Всі можливості AI для роботи: реальні задачі та їхні рішення. Курс для дітей 14–18 років. Сайт у розробці.">
-  <style>
-    /* tokens: стиль «Термінал», темна тема (завжди) */
-    :root {
-      --c-bg: #121512;
-      --c-surface: #1A1E1A;
-      --c-text: #E8ECE6;
-      --c-text-muted: #A9B2A7;
-      --c-accent: #5FD07F;
-      --c-border: #5E685E;
-      --font-head: "Unbounded", "Segoe UI", system-ui, sans-serif;
-      --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      background: var(--c-bg);
-      color: var(--c-text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    main {
-      width: 100%;
-      max-width: 720px;
-      background: var(--c-surface);
-      border: 1px solid var(--c-border);
-      border-radius: 2px;
-      padding: 32px 20px;
-    }
-    .prompt {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--c-text-muted);
-      margin: 0 0 16px;
-    }
-    .prompt span { color: var(--c-accent); }
-    h1 {
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: clamp(24px, 6vw, 40px);
-      line-height: 1.2;
-      margin: 0 0 16px;
-      overflow-wrap: break-word;
-    }
-    .subtitle {
-      font-size: 18px;
-      color: var(--c-text-muted);
-      margin: 0 0 16px;
-    }
-    .description {
-      margin: 0 0 32px;
-      max-width: 60ch;
-    }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--c-accent);
-      border: 1px solid var(--c-accent);
-      border-radius: 2px;
-      padding: 8px 12px;
-      margin: 0;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-    .link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 20px;
-      background: var(--c-accent);
-      color: var(--c-bg);
-      border-radius: 2px;
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    .link:hover { background: #8AF0AC; }
-    .link:focus-visible { outline: 2px dashed var(--c-text); outline-offset: 3px; }
-    @media (min-width: 768px) {
-      main { padding: 48px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт у розробці — Всі можливості AI для роботи</title>
+<meta name="description" content="Всі можливості AI для роботи: реальні задачі та їхні рішення. Курс для дітей 14–18 років. Сайт у розробці.">
+<script>
+/* Тема до першого малювання: вибір учня з localStorage, інакше — тема системи */
+(function () {
+  try {
+    var t = localStorage.getItem('aic-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* картка «Сайт у розробці» */
+.home{display:flex;justify-content:center;padding:var(--sec) 0}
+.card{width:100%;max-width:720px;padding:var(--s-6) var(--pad-card);background:var(--c-surface);border:var(--bw-1) solid var(--c-card-border);border-radius:var(--r)}
+@media (min-width:768px){.card{padding:var(--s-7)}}
+.card .k{margin:0 0 var(--s-4)}
+.card .k span{color:var(--c-accent)}
+.card .h1{margin:0 0 var(--s-4)}
+.subtitle{margin:0 0 var(--s-4);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--c-text-muted)}
+.description{margin:0 0 var(--s-6);max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+.status{display:inline-flex;align-items:center;gap:var(--s-2);margin:0;padding:var(--s-2) var(--s-3);border:var(--bw-1) solid var(--c-accent);border-radius:var(--r);font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-accent)}
+</style>
 </head>
 <body>
-  <main>
-    <p class="prompt" aria-hidden="true"><span>&gt;</span> course --status</p>
-    <h1>Всі можливості AI для роботи: реальні задачі та їхні рішення</h1>
+<a class="skip" href="#main">Перейти до змісту</a>
+<div class="wrap">
+
+<header class="hdr">
+  <a class="logo" href="index.html" aria-label="Всі можливості AI для роботи — на головну">~/ai-course</a>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="index.html" aria-current="page">./головна</a>
+    <a href="program.html">./програма</a>
+    <a href="articles.html">./статті</a>
+  </nav>
+  <div class="tools">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="index.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>темна</button>
+    </span>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>меню</button>
+  </div>
+</header>
+<nav id="mnav" class="mnav" aria-label="Меню" hidden>
+  <a href="index.html" aria-current="page">./головна</a>
+  <a href="program.html">./програма</a>
+  <a href="articles.html">./статті</a>
+  <div class="row">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="index.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+    </span>
+  </div>
+</nav>
+
+<main id="main" class="home" tabindex="-1">
+  <div class="card">
+    <p class="k" aria-hidden="true"><span>&gt;</span> course --status</p>
+    <h1 class="h1">Всі можливості AI для роботи: реальні задачі та їхні рішення</h1>
     <p class="subtitle">24 уроки в чотирьох модулях</p>
     <p class="subtitle">Курс для дітей 14–18 років</p>
     <p class="description">Курс навчає практично працювати з ChatGPT, Codex і Gemini: писати сильні промти, користуватися агентами та застосовувати ШІ, щоб полегшити навчання й повсякденні справи. Уроки можна повторити після онлайн-заняття з викладачем або пройти самостійно, а практикуватися — у власних акаунтах.</p>
     <div class="actions">
-      <a class="link" href="program.html"><span aria-hidden="true">&gt;</span> Програма курсу</a>
+      <a class="btn" href="program.html"><span class="mk" aria-hidden="true">&gt;</span> Програма курсу</a>
       <p class="status" role="status"><span aria-hidden="true">●</span> Сайт у розробці</p>
     </div>
-  </main>
+  </div>
+</main>
+
+<footer class="ftr">
+  <div class="st-1 muted">
+    <span>Всі можливості AI для роботи: реальні задачі та їхні рішення</span>
+    <span>організатор: <a href="https://sncmuseum.org" target="_blank" rel="noopener">Software and Computer Museum, Харків<span class="sr-only"> (відкривається в новій вкладці)</span></a></span>
+  </div>
+  <span class="seg" role="group" aria-label="Мова сайту">
+    <a href="index.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+    <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+  </span>
+  <span class="seg ftr-theme" role="group" aria-label="Тема">
+    <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+  </span>
+</footer>
+
+</div>
+<script src="assets/site.js"></script>
 </body>
 </html>

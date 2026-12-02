@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чат-бот, якому вірили: як ELIZA обдурила людей у 1966 році — Всі можливості AI для роботи</title>
+<meta name="description" content="Як програма 1966 року, яка нічого не розуміла, змусила людей їй довіряти, і чому «ефект ELIZA» важливий і сьогодні.">
+<script>
+/* Тема до першого малювання: вибір учня з localStorage, інакше — тема системи */
+(function () {
+  try {
+    var t = localStorage.getItem('aic-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<div class="wrap">
+
+<header class="hdr">
+  <a class="logo" href="../index.html" aria-label="Всі можливості AI для роботи — на головну">~/ai-course</a>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="../index.html">./головна</a>
+    <a href="../program.html">./програма</a>
+    <a href="../articles.html" aria-current="true">./статті</a>
+  </nav>
+  <div class="tools">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="01-chatgpt.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>темна</button>
+    </span>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>меню</button>
+  </div>
+</header>
+<nav id="mnav" class="mnav" aria-label="Меню" hidden>
+  <a href="../index.html">./головна</a>
+  <a href="../program.html">./програма</a>
+  <a href="../articles.html" aria-current="true">./статті</a>
+  <div class="row">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="01-chatgpt.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+    </span>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<article>
+<header class="hero">
+  <a class="back" href="../articles.html"><span aria-hidden="true">←</span> усі статті</a>
+  <div class="k">// стаття 01 · ~4 хв читання</div>
+  <h1 class="h1">Чат-бот, якому вірили: як ELIZA обдурила людей у 1966 році</h1>
+</header>
+
+<div class="prose">
+<p>Уяви: ти пишеш комусь про те, що тебе хвилює, а тобі уважно відповідають і перепитують, ніби справді слухають. Тобі стає легше. А потім ти дізнаєшся, що по той бік був не друг і не психолог, а проста програма, яка не зрозуміла жодного твого слова. Саме так могли почуватися люди, які розмовляли з ELIZA, програмою, якій цього року виповнилося 60 років.</p>
+
+<h2>Хто її створив</h2>
+<p>У січні 1966 року Джозеф Вейценбаум, науковець з Массачусетського технологічного інституту (MIT), опублікував опис програми ELIZA. Вона вміла вести розмову текстом і поводилася як психотерапевт, тобто фахівець, який допомагає людям розібратися зі своїми думками й почуттями.</p>
+<p>Сьогодні ELIZA називають чат-ботом. Чат-бот — це програма, з якою можна листуватися, ніби з людиною. Книга рекордів Гіннесса визнає ELIZA першим чат-ботом у світі.</p>
+
+<h2>Як вона працювала</h2>
+<p>Секрет ELIZA дуже простий. Це була програма за правилами: вона нічого не вчилася і нічого не розуміла, а лише виконувала інструкції, які заздалегідь написала людина.</p>
+<p>Програма шукала у фразі співрозмовника ключові слова і за готовим правилом перетворювала цю фразу на запитання. Розмова могла виглядати приблизно так (це вигаданий приклад, щоб показати сам принцип):</p>
+<blockquote>
+  <p>— Мені сумно через батьків.</p>
+  <p>— Розкажіть більше про ваших батьків.</p>
+  <p>— Вони мене не слухають.</p>
+  <p>— Чому ви думаєте, що вони вас не слухають?</p>
+</blockquote>
+<p>Бачиш трюк? Програма вхопилася за слово «батьки», а потім просто повернула твої слова назад у формі запитання. Жодного розуміння, лише перестановка слів. Але збоку це схоже на уважного співрозмовника.</p>
+
+<h2>Ефект ELIZA</h2>
+<p>І тут почалося найцікавіше. Люди, які спілкувалися з програмою, прив'язувалися до неї емоційно. Вони ділилися особистим і відчували, що їх розуміють, хоча програма не розуміла нічого.</p>
+<p>Це явище назвали «ефектом ELIZA». Простіше кажучи, це коли ми приписуємо програмі розуміння, почуття чи турботу, яких у неї немає. Нам достатньо, щоб відповідь звучала по-людськи, а решту наш мозок «домальовує» сам. І для цього зовсім не потрібна складна технологія: ELIZA нічого не знала про світ і не мала власних думок, але людям цього вистачило.</p>
+<p>Уяви, як це: створити програму і побачити, що люди вірять їй більше, ніж вона заслуговує. Згодом сам Вейценбаум став критиком надмірної довіри до комп'ютерів. Тобто творець першого чат-бота закликав людей не вірити машинам наосліп.</p>
+
+<h2>А що змінилося сьогодні?</h2>
+<p>Сучасні AI-асистенти влаштовані зовсім не так, як ELIZA. Їх не програмують правило за правилом: вони вчаться на величезних обсягах тексту. Як саме це працює, ми розберемо в статті 4. А про те, як ChatGPT став таким популярним, читай у статті 2.</p>
+<p>З чат-ботами тепер розмовляє величезна кількість людей. За словами OpenAI, станом на 29 вересня 2026 року ChatGPT мав 1,2 млрд користувачів на тиждень.</p>
+<p>Сучасні асистенти відповідають набагато розумніше за ELIZA. Але ефект ELIZA нікуди не зник. Якщо люди довіряли програмі, яка лише переставляла слова, то повірити асистентові, який пише гладко, впевнено і на будь-яку тему, ще легше. Проте впевнений тон не доводить, що відповідь правильна: навіть найсучасніші асистенти помиляються.</p>
+<p>Тому корисно пам'ятати три речі:</p>
+<ul>
+  <li>приємна і чуйна відповідь не означає, що програма тебе справді розуміє;</li>
+  <li>важливі факти варто перевіряти в інших джерелах;</li>
+  <li>з особистими проблемами краще йти до людей, яким ти довіряєш.</li>
+</ul>
+
+<section class="callout" aria-labelledby="myth">
+  <h2 id="myth">Міф чи факт: «ELIZA — перший чат-бот у світі»</h2>
+  <p><strong>Факт</strong>, якщо вірити Книзі рекордів Гіннесса: саме вона записала ELIZA як перший чат-бот.</p>
+  <p><strong>Але є нюанс.</strong> «Перший чат-бот» не означає «перша програма, яка розуміла людей». ELIZA лише вдавала співрозмовника: шукала ключові слова і перетворювала фрази на запитання. Тож вона була першою, хто вмів <em>здаватися</em> розумним у розмові, а не <em>бути</em> таким.</p>
+</section>
+
+<h2>Поговори сам</h2>
+<p>В інтернеті є онлайн-версії ELIZA. Знайди одну з них, поговори кілька хвилин і подумай: у який момент ти помітив, що програма тебе не розуміє? А якби ти не знав, що перед тобою програма 1966 року, чи помітив би це взагалі?</p>
+<p>Можеш також спробувати її «зламати»: напиши фразу без жодних ключових слів або постав пряме запитання і подивись, що вийде. А потім порівняй враження з розмовою із сучасним асистентом. Що спільного ти помітив?</p>
+
+<hr>
+
+<h2 id="sources">Джерела</h2>
+<ol class="src">
+  <li>Guinness World Records. <em>First Chatbot</em> — <a href="https://www.guinnessworldrecords.com/world-records/760229-first-chatbot" target="_blank" rel="noopener">guinnessworldrecords.com<span class="sr-only"> (відкривається в новій вкладці)</span></a></li>
+  <li>Wikipedia. <em>ELIZA</em> — <a href="https://en.wikipedia.org/wiki/ELIZA" target="_blank" rel="noopener">en.wikipedia.org/wiki/ELIZA<span class="sr-only"> (відкривається в новій вкладці)</span></a></li>
+  <li>Britannica. Стаття про Джозефа Вейценбаума.</li>
+  <li>Communications of the ACM, 1966. Публікація Джозефа Вейценбаума з описом ELIZA.</li>
+  <li>Engadget. <em>OpenAI Dev Day 2026: Live updates</em> — <a href="https://www.engadget.com/2271985/openai-dev-day-live-blog-chatgpt-news/" target="_blank" rel="noopener">engadget.com<span class="sr-only"> (відкривається в новій вкладці)</span></a></li>
+</ol>
+</div>
+</article>
+</main>
+
+<footer class="ftr">
+  <div class="st-1 muted">
+    <span>Всі можливості AI для роботи: реальні задачі та їхні рішення</span>
+    <span>організатор: <a href="https://sncmuseum.org" target="_blank" rel="noopener">Software and Computer Museum, Харків<span class="sr-only"> (відкривається в новій вкладці)</span></a></span>
+  </div>
+  <span class="seg" role="group" aria-label="Мова сайту">
+    <a href="01-chatgpt.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+    <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+  </span>
+  <span class="seg ftr-theme" role="group" aria-label="Тема">
+    <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+  </span>
+</footer>
+
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
