@@ -26,6 +26,15 @@
 .subtitle{margin:0 0 var(--s-4);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--c-text-muted)}
 .description{margin:0 0 var(--s-6);max-width:60ch}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+/* «Залишити заявку»: акцентний колір; поки форми немає — неактивна */
+.btn-accent{background:var(--c-accent)}
+.btn-accent .mk{color:var(--c-btn-text)}
+.btn-accent[aria-disabled="true"],.btn-accent[aria-disabled="true"]:hover,.btn-accent[aria-disabled="true"]:active{background:var(--c-accent);color:var(--c-btn-text)!important;cursor:default}
+.btn-accent[aria-disabled="true"]:hover .mk{color:var(--c-btn-text)}
+.apply{display:flex;flex-direction:column;gap:var(--s-2);width:var(--w-btn);max-width:100%}
+.apply .btn{width:100%}
+.actions:has(.apply){align-items:flex-start}
+.apply-note{margin:0;font-family:var(--f-mono);font-size:var(--fs-mono-s);line-height:var(--lh-mono-s);color:var(--c-text-muted)}
 .status{display:inline-flex;align-items:center;gap:var(--s-2);margin:0;padding:var(--s-2) var(--s-3);border:var(--bw-1) solid var(--c-accent);border-radius:var(--r);font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-accent)}
 </style>
 </head>
@@ -76,6 +85,10 @@
     <p class="subtitle">Курс для дітей 14–18 років</p>
     <p class="description">Курс навчає практично працювати з ChatGPT, Codex і Gemini: писати сильні промти, користуватися агентами та застосовувати ШІ, щоб полегшити навчання й повсякденні справи. Уроки можна повторити після онлайн-заняття з викладачем або пройти самостійно, а практикуватися — у власних акаунтах.</p>
     <div class="actions">
+      <div class="apply">
+        <a class="btn btn-accent" role="link" aria-disabled="true" aria-describedby="apply-note"><span class="mk" aria-hidden="true">&gt;</span> Залишити заявку</a>
+        <p class="apply-note" id="apply-note">Прийом заявок відкриється згодом</p>
+      </div>
       <a class="btn" href="program.html"><span class="mk" aria-hidden="true">&gt;</span> Програма курсу</a>
       <p class="status" role="status"><span aria-hidden="true">●</span> Сайт у розробці</p>
     </div>
