@@ -34,5 +34,11 @@
       menuBtn.setAttribute('aria-expanded', String(open));
       mnav.hidden = !open;
     });
+    /* «Залишити заявку» на тій самій сторінці: закрити меню перед переходом до форми */
+    var cta = mnav.querySelector('.mnav-cta');
+    if (cta) cta.addEventListener('click', function () {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      mnav.hidden = true;
+    });
   }
 })();
