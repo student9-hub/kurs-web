@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* картка «Сайт у розробці» */
-.home{display:flex;justify-content:center;padding:var(--sec) 0}
+.home{display:flex;flex-direction:column;align-items:center;gap:var(--gap-sec);padding:var(--sec) 0}
 .card{width:100%;max-width:720px;padding:var(--s-6) var(--pad-card);background:var(--c-surface);border:var(--bw-1) solid var(--c-card-border);border-radius:var(--r)}
 @media (min-width:768px){.card{padding:var(--s-7)}}
 .card .k{margin:0 0 var(--s-4)}
@@ -26,15 +26,37 @@
 .subtitle{margin:0 0 var(--s-4);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--c-text-muted)}
 .description{margin:0 0 var(--s-6);max-width:60ch}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
-/* «Залишити заявку»: акцентний колір; поки форми немає — неактивна */
+/* «Залишити заявку»: акцентний колір дизайн-системи */
 .btn-accent{background:var(--c-accent)}
 .btn-accent .mk{color:var(--c-btn-text)}
-.btn-accent[aria-disabled="true"],.btn-accent[aria-disabled="true"]:hover,.btn-accent[aria-disabled="true"]:active{background:var(--c-accent);color:var(--c-btn-text)!important;cursor:default}
-.btn-accent[aria-disabled="true"]:hover .mk{color:var(--c-btn-text)}
-.apply{display:flex;flex-direction:column;gap:var(--s-2);width:var(--w-btn);max-width:100%}
-.apply .btn{width:100%}
-.actions:has(.apply){align-items:flex-start}
-.apply-note{margin:0;font-family:var(--f-mono);font-size:var(--fs-mono-s);line-height:var(--lh-mono-s);color:var(--c-text-muted)}
+
+/* форма заявки */
+.card .h2{margin:0 0 var(--s-3)}
+.form-lead{margin:0 0 var(--s-6);max-width:60ch;color:var(--c-text-muted)}
+.form{display:flex;flex-direction:column;gap:var(--s-5);max-width:520px}
+.fld{display:flex;flex-direction:column;gap:var(--s-2)}
+.fld label{font-family:var(--f-mono);font-weight:var(--fw-label);font-size:var(--fs-label);line-height:var(--lh-label)}
+.fld .hint{margin:0;font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c-text-muted)}
+.inp{box-sizing:border-box;width:100%;min-height:var(--h-ctl);padding:0 var(--s-3);background:var(--c-field);color:var(--c-text);border:var(--bw-1) solid var(--c-border);border-radius:var(--r);font:inherit;font-size:var(--fs-body)}
+.inp:hover{border-color:var(--c-text)}
+.inp:focus-visible{outline:var(--bw-2) dashed var(--c-focus);outline-offset:var(--focus-off)}
+.inp[aria-invalid="true"]{border:var(--bw-2) solid var(--c-error)}
+.err{display:flex;align-items:flex-start;gap:var(--s-2);margin:0;font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c-error)}
+.err[hidden]{display:none}
+.err .ic{margin-top:1px}
+.chk{display:grid;grid-template-columns:var(--tap) minmax(0,1fr);align-items:start}
+.chk input{width:var(--chk);height:var(--chk);margin:11px;accent-color:var(--c-accent);cursor:pointer}
+.chk input:focus-visible{outline:var(--bw-2) dashed var(--c-focus);outline-offset:var(--focus-off)}
+.chk label{padding:var(--s-2) 0;font-family:var(--f-body);font-weight:400;font-size:var(--fs-body);line-height:var(--lh-body);cursor:pointer}
+.chk .err{grid-column:2}
+.form .btn{align-self:flex-start}
+.msg{display:flex;align-items:flex-start;gap:var(--s-3);margin:0;padding:var(--s-4);border:var(--bw-1) solid currentColor;border-radius:var(--r)}
+.msg[hidden]{display:none}
+.msg .ic{margin-top:3px}
+.msg p{margin:0}
+.msg p+p{margin-top:var(--s-2)}
+.msg-info{color:var(--c-text);border-style:dashed}
+.msg-error{color:var(--c-error)}
 .status{display:inline-flex;align-items:center;gap:var(--s-2);margin:0;padding:var(--s-2) var(--s-3);border:var(--bw-1) solid var(--c-accent);border-radius:var(--r);font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-accent)}
 </style>
 </head>
@@ -85,14 +107,46 @@
     <p class="subtitle">Курс для дітей 14–18 років</p>
     <p class="description">Курс навчає практично працювати з ChatGPT, Codex і Gemini: писати сильні промти, користуватися агентами та застосовувати ШІ, щоб полегшити навчання й повсякденні справи. Уроки можна повторити після онлайн-заняття з викладачем або пройти самостійно, а практикуватися — у власних акаунтах.</p>
     <div class="actions">
-      <div class="apply">
-        <a class="btn btn-accent" role="link" aria-disabled="true" aria-describedby="apply-note"><span class="mk" aria-hidden="true">&gt;</span> Залишити заявку</a>
-        <p class="apply-note" id="apply-note">Прийом заявок відкриється згодом</p>
-      </div>
+      <a class="btn btn-accent" href="#zayavka"><span class="mk" aria-hidden="true">&gt;</span> Залишити заявку</a>
       <a class="btn" href="program.html"><span class="mk" aria-hidden="true">&gt;</span> Програма курсу</a>
       <p class="status" role="status"><span aria-hidden="true">●</span> Сайт у розробці</p>
     </div>
   </div>
+
+  <section class="card" id="zayavka" aria-labelledby="zayavka-h" tabindex="-1">
+    <p class="k" aria-hidden="true"><span>&gt;</span> course --apply</p>
+    <h2 class="h2" id="zayavka-h">Заявка на курс</h2>
+    <p class="form-lead">Залиште ім'я, вік і контакт — ми напишемо вам про старт групи. Інших даних не збираємо.</p>
+
+    <!-- Куди надсилати заявки, ще не вирішено (пошта курсу / Google Форма).
+         Поки data-endpoint порожній, форма лише перевіряє поля й нічого не надсилає. -->
+    <form class="form" id="apply-form" data-endpoint="" novalidate>
+      <div class="fld">
+        <label for="f-name">Ім'я</label>
+        <input class="inp" id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="f-name-err">
+        <p class="err" id="f-name-err" hidden></p>
+      </div>
+      <div class="fld">
+        <label for="f-age">Вік</label>
+        <input class="inp" id="f-age" name="age" type="text" inputmode="numeric" maxlength="2" required aria-describedby="f-age-hint f-age-err">
+        <p class="hint" id="f-age-hint">Курс для учнів 14–18 років</p>
+        <p class="err" id="f-age-err" hidden></p>
+      </div>
+      <div class="fld">
+        <label for="f-contact">Контакт для зв'язку</label>
+        <input class="inp" id="f-contact" name="contact" type="text" autocomplete="email" maxlength="100" required aria-describedby="f-contact-hint f-contact-err">
+        <p class="hint" id="f-contact-hint">Електронна пошта, телефон або нік у Telegram</p>
+        <p class="err" id="f-contact-err" hidden></p>
+      </div>
+      <div class="chk">
+        <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+        <label for="f-consent">Я погоджуюся на обробку цих даних для зарахування на курс. Якщо мені менше 18 років, батьки знають про заявку.</label>
+        <p class="err" id="f-consent-err" hidden></p>
+      </div>
+      <button class="btn btn-accent" type="submit"><span class="mk" aria-hidden="true">&gt;</span> Надіслати заявку</button>
+      <div class="msg msg-info" id="f-msg" role="status" tabindex="-1" hidden></div>
+    </form>
+  </section>
 </main>
 
 <footer class="ftr">
@@ -112,5 +166,108 @@
 
 </div>
 <script src="assets/site.js"></script>
+<script>
+/* Форма заявки: перевірка полів і надсилання.
+   Поки в data-endpoint форми порожньо, заявка нікуди не надсилається й не зберігається. */
+(function () {
+  'use strict';
+  var form = document.getElementById('apply-form');
+  if (!form) return;
+  var msg = document.getElementById('f-msg');
+  var submitted = false;
+  var ICON_ERR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>';
+  var ICON_INFO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg>';
+  var ICON_OK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function checkContact(v) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return true;                       /* пошта */
+    if (/^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= 9) return true; /* телефон */
+    if (/^(@|https?:\/\/t\.me\/|t\.me\/)[A-Za-z0-9_]{5,32}$/.test(v)) return true;  /* Telegram */
+    return false;
+  }
+
+  var rules = {
+    name: function (v) {
+      return v ? '' : 'Вкажіть ім’я.';
+    },
+    age: function (v) {
+      if (!v) return 'Вкажіть вік.';
+      if (!/^\d{1,2}$/.test(v)) return 'Вкажіть вік числом, наприклад 15.';
+      var n = parseInt(v, 10);
+      return (n < 14 || n > 18) ? 'Курс розрахований на учнів 14–18 років.' : '';
+    },
+    contact: function (v) {
+      if (!v) return 'Вкажіть, як з вами зв’язатися.';
+      return checkContact(v) ? '' : 'Вкажіть пошту, телефон (від 9 цифр) або нік у Telegram, що починається з @.';
+    },
+    consent: function (v, el) {
+      return el.checked ? '' : 'Без згоди ми не можемо прийняти заявку.';
+    }
+  };
+
+  function validate(el) {
+    var err = document.getElementById(el.id + '-err');
+    var text = rules[el.name](el.value.trim(), el);
+    if (text) {
+      err.innerHTML = ICON_ERR;
+      err.appendChild(document.createTextNode(text));
+      err.hidden = false;
+      el.setAttribute('aria-invalid', 'true');
+    } else {
+      err.hidden = true;
+      err.textContent = '';
+      el.removeAttribute('aria-invalid');
+    }
+    return !text;
+  }
+
+  function fields() {
+    return Array.prototype.filter.call(form.elements, function (el) { return rules[el.name]; });
+  }
+
+  function showMsg(kind, html) {
+    msg.className = 'msg msg-' + kind;
+    msg.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    msg.innerHTML = html;
+    msg.hidden = false;
+    msg.focus();
+  }
+
+  fields().forEach(function (el) {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+      msg.hidden = true;
+      if (submitted) validate(el);
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitted = true;
+    var firstBad = null;
+    fields().forEach(function (el) { if (!validate(el) && !firstBad) firstBad = el; });
+    if (firstBad) { msg.hidden = true; firstBad.focus(); return; }
+
+    var endpoint = form.getAttribute('data-endpoint');
+    if (!endpoint) {
+      showMsg('info', ICON_INFO + '<div><p><strong>Заявку не надіслано: прийом заявок ще не відкрито.</strong></p><p>Ваші дані нікуди не передано й не збережено. Спробуйте пізніше.</p></div>');
+      return;
+    }
+
+    var btn = form.querySelector('[type="submit"]');
+    btn.disabled = true;
+    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        submitted = false;
+        showMsg('info', ICON_OK + '<div><p><strong>Заявку надіслано.</strong></p><p>Ми напишемо вам на вказаний контакт.</p></div>');
+      })
+      .catch(function () {
+        showMsg('error', ICON_ERR + '<div><p><strong>Не вдалося надіслати заявку.</strong></p><p>Перевірте інтернет і спробуйте ще раз.</p></div>');
+      })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
