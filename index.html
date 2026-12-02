@@ -29,6 +29,13 @@
 /* «Залишити заявку»: акцентний колір дизайн-системи */
 .btn-accent{background:var(--c-accent)}
 .btn-accent .mk{color:var(--c-btn-text)}
+/* другорядна дія: контурна кнопка */
+.btn-outline{background:transparent;color:var(--c-text)!important;box-shadow:inset 0 0 0 var(--bw-2) var(--c-text)}
+.btn-outline .mk{color:var(--c-accent)}
+.btn-outline:hover{background:transparent;color:var(--c-accent)!important;box-shadow:inset 0 0 0 var(--bw-2) var(--c-accent)}
+.btn-outline:hover .mk{color:var(--c-accent)}
+.btn-outline:active{background:var(--c-bg);color:var(--c-accent)!important}
+.btn-outline:active .mk{color:var(--c-accent)}
 
 /* форма заявки */
 .card .h2{margin:0 0 var(--s-3)}
@@ -108,7 +115,7 @@
     <p class="description">Курс навчає практично працювати з ChatGPT, Codex і Gemini: писати сильні промти, користуватися агентами та застосовувати ШІ, щоб полегшити навчання й повсякденні справи. Уроки можна повторити після онлайн-заняття з викладачем або пройти самостійно, а практикуватися — у власних акаунтах.</p>
     <div class="actions">
       <a class="btn btn-accent" href="#zayavka"><span class="mk" aria-hidden="true">&gt;</span> Залишити заявку</a>
-      <a class="btn" href="program.html"><span class="mk" aria-hidden="true">&gt;</span> Програма курсу</a>
+      <a class="btn btn-outline" href="program.html"><span class="mk" aria-hidden="true">&gt;</span> Програма курсу</a>
       <p class="status" role="status"><span aria-hidden="true">●</span> Сайт у розробці</p>
     </div>
   </div>
