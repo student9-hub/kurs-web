@@ -1,0 +1,33 @@
+# Файли, які не потрібні для запуску сайту.
+# Для роботи сайту потрібні лише: index.html, program.html, articles.html,
+# articles/*.html і папка assets/.
+
+# Налаштування Claude Code і локальний dev-сервер
+.claude/
+
+# Внутрішні робочі документи: ТЗ, хендофи, плани
+ТЗ навчальний сайт про ChatGPT, Codex і Gemini для підлітків.md
+ТЗ навчальний сайт про ChatGPT, Codex і Gemini для підлітків.docx
+Хендоф для Claude Code.md
+План створення сайту.md
+handoff.md
+plan.md
+
+# Дослідження й контент-план для статей
+research-report.md
+content-plan.md
+
+# Markdown-чернетки статей (на сайті використовуються лише .html)
+articles/*.md
+
+# Приклад сторінки, на який сайт не посилається
+Strong_context_example/
+
+# Службові файли систем і редакторів
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/
+.idea/

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Програма курсу — Всі можливості AI для роботи</title>
+<meta name="description" content="Програма курсу «Всі можливості AI для роботи: реальні задачі та їхні рішення»: 4 модулі, 24 уроки, наскрізний проєкт — власний ШІ-агент.">
+<script>
+/* Тема до першого малювання: вибір учня з localStorage, інакше — тема системи */
+(function () {
+  try {
+    var t = localStorage.getItem('aic-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+/* tokens — з дизайн-системи «Термінал» (дошка 05 · Токени) */
+:root{
+  --c-bg:#F2F3EE;--c-surface:#E6E8E1;--c-text:#0D0F0D;--c-text-muted:#4A524A;--c-accent:#146533;--c-border:#4A524A;--c-divider:#4A524A;--c-card-border:#0D0F0D;--c-focus:#146533;--c-success:#146533;--c-error:#A8201A;--c-field:#FFFFFF;--c-btn:#0D0F0D;--c-btn-text:#F2F3EE;--c-btn-mark:#7CF0A0;--c-btn-hover:#146533;--c-btn-hover-text:#F2F3EE;--c-btn-active:#0F4F28;--c-disabled:#DADCD4;--c-disabled-text:#4A524A;--c-inverse:#0D0F0D;--c-inverse-text:#F2F3EE;color-scheme:light;
+  --f-head:'Unbounded','Onest','Segoe UI',Arial,sans-serif;--f-body:'Onest','Segoe UI',Arial,sans-serif;--f-mono:'IBM Plex Mono','Cascadia Mono',Consolas,monospace;
+  --fw-h1:600;--fw-h2:600;--fw-h3:700;--fw-ui:500;--fw-label:500;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --tap:44px;--h-ctl:48px;--chk:22px;--icon:18px;--bw-1:1px;--bw-2:2px;--r:2px;--focus-off:3px;
+  --w-max:1200px;--w-text:560px;--w-col-s:250px;--w-col-l:506px;--w-mhead:405px;--w-btn-min:300px;--off-hidden:-192px;
+  --fs-h1:28px;--lh-h1:1.2;--fs-h2:22px;--lh-h2:1.25;--fs-h3:18px;--lh-h3:1.35;--fs-lead:18px;--lh-lead:1.6;--fs-body:16px;--lh-body:1.6;--fs-ui:17px;--lh-ui:1.2;--fs-label:15px;--lh-label:1.4;--fs-small:14px;--lh-small:1.4;--fs-mono-s:14px;--lh-mono-s:1.4;
+  --gutter:16px;--sec:48px;--gap-sec:20px;--h-btn:56px;--h-hdr:64px;--pad-card:20px;--w-btn:100%;
+}
+@media (min-width:768px){:root{--fs-h1:46px;--lh-h1:1.15;--fs-h2:30px;--lh-h2:1.2;--fs-h3:20px;--lh-h3:1.3;--fs-lead:20px;--fs-ui:18px;--gutter:48px;--sec:96px;--gap-sec:32px;--h-btn:60px;--h-hdr:80px;--pad-card:28px;--w-btn:300px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-bg:#0A0C0A;--c-surface:#121612;--c-text:#D5DED5;--c-text-muted:#8C978C;--c-accent:#5EE08A;--c-border:#8C978C;--c-divider:#5E685E;--c-card-border:#5E685E;--c-focus:#D5DED5;--c-success:#5EE08A;--c-error:#FF8A7A;--c-field:#121612;--c-btn:#5EE08A;--c-btn-text:#0A0C0A;--c-btn-mark:#0A0C0A;--c-btn-hover:#8AF0AC;--c-btn-hover-text:#0A0C0A;--c-btn-active:#3FBF6B;--c-disabled:#1C211C;--c-disabled-text:#8C978C;--c-inverse:#D5DED5;--c-inverse-text:#0A0C0A;color-scheme:dark}}
+:root[data-theme="dark"]{--c-bg:#0A0C0A;--c-surface:#121612;--c-text:#D5DED5;--c-text-muted:#8C978C;--c-accent:#5EE08A;--c-border:#8C978C;--c-divider:#5E685E;--c-card-border:#5E685E;--c-focus:#D5DED5;--c-success:#5EE08A;--c-error:#FF8A7A;--c-field:#121612;--c-btn:#5EE08A;--c-btn-text:#0A0C0A;--c-btn-mark:#0A0C0A;--c-btn-hover:#8AF0AC;--c-btn-hover-text:#0A0C0A;--c-btn-active:#3FBF6B;--c-disabled:#1C211C;--c-disabled-text:#8C978C;--c-inverse:#D5DED5;--c-inverse-text:#0A0C0A;color-scheme:dark}
+/* /tokens */
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--f-body);font-size:var(--fs-body);line-height:var(--lh-body)}
+.wrap{max-width:var(--w-max);margin:0 auto;padding:0 var(--gutter)}
+.st-1{display:flex;flex-direction:column;gap:var(--s-1)}.st-2{display:flex;flex-direction:column;gap:var(--s-2)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+.h1,.h2{margin:0;font-family:var(--f-head);overflow-wrap:break-word}
+.h1{font-weight:var(--fw-h1);font-size:var(--fs-h1);line-height:var(--lh-h1)}
+.h2{font-weight:var(--fw-h2);font-size:var(--fs-h2);line-height:var(--lh-h2)}
+.h3{margin:0;font-family:var(--f-body);font-weight:var(--fw-h3);font-size:var(--fs-h3);line-height:var(--lh-h3)}
+.lead{margin:0;max-width:var(--w-text);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--c-text-muted)}
+.p{margin:0;max-width:var(--w-text)}
+.small{font-size:var(--fs-small);line-height:var(--lh-small)}
+.muted{color:var(--c-text-muted)}
+.k{font-family:var(--f-mono);font-size:var(--fs-mono-s);line-height:var(--lh-mono-s);color:var(--c-text-muted)}
+.key{font-family:var(--f-mono);font-size:var(--fs-label);line-height:var(--lh-label);font-weight:var(--fw-label);color:var(--c-accent)}
+.ic{width:var(--icon);height:var(--icon);flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-family:var(--f-mono);font-weight:var(--fw-label);color:var(--c-accent)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* посилання й фокус */
+a{color:var(--c-text);text-underline-offset:var(--focus-off)}
+a:hover{color:var(--c-accent)}
+:is(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:var(--bw-2) dashed var(--c-focus);outline-offset:var(--focus-off)}
+.skip{position:absolute;left:var(--s-4);top:var(--off-hidden);z-index:20;display:inline-flex;align-items:center;min-height:var(--h-ctl);padding:0 var(--s-4);background:var(--c-btn);color:var(--c-btn-text)!important;font-family:var(--f-mono);font-size:var(--fs-label);text-decoration:none}
+.skip:focus{top:var(--s-2)}
+main:focus{outline:none}
+
+/* шапка */
+.hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s-3) var(--s-5);min-height:var(--h-hdr);padding:var(--s-2) 0;border-bottom:var(--bw-1) dashed var(--c-divider);font-family:var(--f-mono);font-size:var(--fs-label);line-height:var(--lh-label)}
+.logo{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:var(--fw-label);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5)}
+.nav a,.mnav a{display:inline-flex;align-items:center;gap:var(--s-1);min-height:var(--tap);text-decoration:none}
+.nav a[aria-current="page"],.mnav a[aria-current="page"]{font-weight:var(--fw-label);text-decoration:underline;text-decoration-thickness:var(--bw-2);text-underline-offset:var(--s-2)}
+.tools{display:flex;align-items:center;gap:var(--s-2) var(--s-4);flex-wrap:wrap}
+.seg{display:flex;align-items:center;gap:var(--s-2)}
+.seg>a,.seg>button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-1);min-height:var(--tap);min-width:var(--tap);padding:0 var(--s-2);border:0;background:transparent;color:var(--c-text-muted);font-family:var(--f-mono);font-size:var(--fs-label);text-decoration:none;cursor:pointer}
+.seg>a:hover,.seg>button:hover{color:var(--c-text);text-decoration:underline}
+.seg>[aria-current="true"],.seg>[aria-pressed="true"]{color:var(--c-text);font-weight:var(--fw-label);text-decoration:underline;text-decoration-thickness:var(--bw-2);text-underline-offset:var(--s-2)}
+.seg>[aria-disabled="true"]{cursor:not-allowed;text-decoration:none}
+.seg>[aria-disabled="true"]:hover{color:var(--c-text-muted);text-decoration:none}
+.menu-btn{display:none;align-items:center;justify-content:center;gap:var(--s-1);min-height:var(--tap);min-width:var(--tap);padding:0 var(--s-3);border:var(--bw-1) solid var(--c-text);border-radius:var(--r);background:transparent;color:var(--c-text);font-family:var(--f-mono);font-size:var(--fs-label);cursor:pointer}
+.mnav{display:flex;flex-direction:column;padding:0 0 var(--s-2);border-bottom:var(--bw-1) dashed var(--c-divider);font-family:var(--f-mono);font-size:var(--fs-label)}
+.mnav a{display:flex;min-height:var(--h-ctl);border-bottom:var(--bw-1) dashed var(--c-divider)}
+.mnav a:last-child{border-bottom:0}
+@media (max-width:767.98px){
+  .hdr .nav,.hdr .seg{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr{column-gap:var(--s-3)}
+  .tools{column-gap:var(--s-2)}
+}
+.mnav .row{padding-top:var(--s-2)}
+.ftr-theme{display:none}
+@media (max-width:767.98px){.ftr-theme{display:flex}}
+@media (min-width:768px){.mnav{display:none!important}}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--h-btn);width:var(--w-btn);max-width:100%;padding:0 var(--s-6);border:0;border-radius:var(--r);background:var(--c-btn);color:var(--c-btn-text)!important;font-family:var(--f-mono);font-weight:var(--fw-ui);font-size:var(--fs-ui);line-height:var(--lh-ui);text-align:center;text-decoration:none;cursor:pointer}
+@media (min-width:768px){.btn{min-width:min(var(--w-btn-min),100%)}}
+.btn .mk{color:var(--c-btn-mark)}
+.btn:hover{background:var(--c-btn-hover);color:var(--c-btn-hover-text)!important}
+.btn:hover .mk,.btn:active .mk{color:var(--c-btn-hover-text)}
+.btn:active{background:var(--c-btn-active);color:var(--c-btn-hover-text)!important}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:var(--s-5);padding:var(--sec) 0}
+@media (max-width:767.98px){.hero{padding-top:var(--s-6)}}
+.jump{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.jump a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s-3);border:var(--bw-1) solid var(--c-border);border-radius:var(--r);font-family:var(--f-mono);font-size:var(--fs-mono-s);text-decoration:none}
+.jump a:hover{background:var(--c-surface)}
+
+/* секції */
+.sec{display:flex;flex-direction:column;gap:var(--gap-sec);padding:var(--sec) 0;border-top:var(--bw-1) dashed var(--c-divider)}
+.sec-cont{padding-top:0;border-top:0}
+
+/* продовжити навчання */
+.cont{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--pad-card);background:var(--c-surface);border-radius:var(--r)}
+.prog{display:flex;flex-direction:column;gap:var(--s-2);max-width:var(--w-text)}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--s-1)}
+.bar>i{display:block;height:var(--s-2);border:var(--bw-1) solid var(--c-border);border-radius:var(--r)}
+.bar>i.on{background:var(--c-success);border-color:var(--c-success)}
+
+/* наскрізний проєкт */
+.grow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--w-col-s),100%),1fr));gap:var(--s-4)}
+.grow>li{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-5);background:var(--c-surface);border-radius:var(--r)}
+.grow dl{margin:0;display:flex;flex-direction:column;gap:var(--s-2);font-size:var(--fs-small);line-height:var(--lh-small)}
+.grow dt{font-family:var(--f-mono);color:var(--c-text-muted)}.grow dd{margin:0}
+
+/* модулі */
+.mdet{border-top:var(--bw-1) dashed var(--c-divider);scroll-margin-top:var(--s-4)}
+.msum{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s-3) var(--s-6);padding:var(--sec) 0 var(--s-5);cursor:pointer;list-style:none}
+.msum::-webkit-details-marker{display:none}
+.msum-txt{display:flex;flex-direction:column;gap:var(--s-2);flex:1 1 var(--w-col-l);min-width:0}
+.meta{display:flex;flex-direction:column;gap:var(--s-1);font-size:var(--fs-small);line-height:var(--lh-small)}
+.meta .row{gap:0 var(--s-2)}
+.mprog{display:inline-flex;align-items:center;gap:var(--s-1);font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-text-muted)}
+.mprog.is-full{color:var(--c-success)}
+.tog{display:inline-flex;align-items:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-3);border:var(--bw-1) solid var(--c-border);border-radius:var(--r);font-family:var(--f-mono);font-size:var(--fs-mono-s)}
+.msum:hover .tog{background:var(--c-surface);border-color:var(--c-text)}
+.mdet[open] .tog .ic{transform:rotate(180deg)}
+.mdet .when-open{display:none}.mdet[open] .when-open{display:inline}.mdet[open] .when-closed{display:none}
+.mbody{padding-bottom:var(--sec)}
+.lesl{margin:0;padding:0;list-style:none;border-top:var(--bw-1) dashed var(--c-divider);max-width:896px}
+.les{display:grid;grid-template-columns:var(--s-7) minmax(0,1fr);gap:var(--s-3);padding:var(--s-5) 0;border-bottom:var(--bw-1) dashed var(--c-divider);scroll-margin-top:var(--s-4)}
+.les .p{margin-top:var(--s-1)}
+.les .ag{margin-top:var(--s-2);color:var(--c-text-muted)}
+.les .ag b{font-family:var(--f-mono);font-weight:var(--fw-label);color:var(--c-accent)}
+.les.is-locked .num{color:var(--c-text-muted)}
+.les.is-next{outline:var(--bw-2) solid var(--c-text);outline-offset:0;padding-left:var(--s-3);padding-right:var(--s-3);margin:0 calc(-1 * var(--s-3))}
+.les.bonus{margin-top:var(--s-4);border:var(--bw-1) dashed var(--c-accent);border-radius:var(--r);padding:var(--s-5) var(--s-4)}
+.lst{display:inline-flex;align-items:center;gap:var(--s-1);margin-top:var(--s-1);font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-text-muted)}
+.lst:empty{display:none}
+.lst.is-done{color:var(--c-success)}
+
+/* сервіси */
+.svc{width:100%;border-collapse:collapse}
+.svc th,.svc td{text-align:left;vertical-align:top;padding:var(--s-3) var(--s-4) var(--s-3) 0;border-bottom:var(--bw-1) dashed var(--c-divider)}
+.svc thead th{font-family:var(--f-mono);font-weight:var(--fw-label);font-size:var(--fs-mono-s);color:var(--c-text-muted);border-bottom:var(--bw-2) solid var(--c-text)}
+@media (max-width:767.98px){
+  .svc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .svc tr{display:block;padding:var(--s-3) 0;border-bottom:var(--bw-1) dashed var(--c-divider)}
+  .svc th,.svc td{display:block;padding:var(--s-1) 0;border:0}
+  .svc td::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:var(--fs-mono-s);color:var(--c-text-muted)}
+}
+
+/* правила */
+.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s-3);max-width:728px}
+.rules>li{display:grid;grid-template-columns:var(--s-5) minmax(0,1fr);gap:var(--s-2)}
+.rules>li::before{content:"—";color:var(--c-accent);font-family:var(--f-mono)}
+
+/* футер */
+.ftr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-5);padding:var(--s-6) 0 var(--s-7);border-top:var(--bw-1) solid var(--c-card-border);font-family:var(--f-mono);font-size:var(--fs-mono-s);line-height:var(--lh-mono-s)}
+.ftr a{display:inline-flex;align-items:center;min-height:var(--tap)}
+@media (max-width:767.98px){.ftr{flex-direction:column;align-items:flex-start;gap:var(--s-4)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.hdr .tools,.menu-btn,.mnav,.sec-cont,.tog,.skip{display:none!important}.mbody{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<div class="wrap">
+
+<header class="hdr">
+  <a class="logo" href="index.html" aria-label="Всі можливості AI для роботи — на головну">~/ai-course</a>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="index.html">./головна</a>
+    <a href="program.html" aria-current="page">./програма</a>
+    <a href="articles.html">./статті</a>
+  </nav>
+  <div class="tools">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="program.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>темна</button>
+    </span>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>меню</button>
+  </div>
+</header>
+<nav id="mnav" class="mnav" aria-label="Меню" hidden>
+  <a href="index.html">./головна</a>
+  <a href="program.html" aria-current="page">./програма</a>
+  <a href="articles.html">./статті</a>
+  <div class="row">
+    <span class="seg" role="group" aria-label="Мова сайту">
+      <a href="program.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+      <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+    </span>
+    <span class="seg" role="group" aria-label="Тема">
+      <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+    </span>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="page-h">
+  <div class="k">// програма курсу</div>
+  <h1 id="page-h" class="h1">24 уроки: від мемів до власного ШІ-агента</h1>
+  <p class="lead">Чотири модулі й один наскрізний проєкт. Клас збирає «ШІ-студію» — мем-генератор, Discord-бота класу й сайт, а ти — власного ШІ-агента з характером, знаннями й правилами безпеки.</p>
+  <nav aria-label="Модулі програми">
+    <ul class="jump">
+      <li><a href="#m1">модуль 1 · Мемолог</a></li>
+      <li><a href="#m2">модуль 2 · Цифри за хайпом</a></li>
+      <li><a href="#m3">модуль 3 · Мем-фабрика</a></li>
+      <li><a href="#m4">модуль 4 · Ботовод</a></li>
+    </ul>
+  </nav>
+</section>
+
+<section class="sec sec-cont" aria-labelledby="cont-h" id="cont" hidden>
+  <div class="cont">
+    <div class="st-2">
+      <div class="k">// продовжити навчання</div>
+      <h2 id="cont-h" class="h3">Твій прогрес</h2>
+      <p class="p" id="cont-txt"></p>
+      <div class="prog">
+        <div class="small" id="cont-mod"></div>
+        <div class="bar" id="cont-bar" aria-hidden="true"></div>
+      </div>
+      <p class="p small muted">Прогрес зберігається лише в цьому браузері: він зникне, якщо змінити пристрій або очистити браузер.</p>
+    </div>
+    <a class="btn" id="cont-btn" href="#m1"><span class="mk" aria-hidden="true">&gt;</span>Продовжити урок</a>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="grow-h">
+  <div class="st-2"><div class="k">// наскрізний проєкт</div><h2 id="grow-h" class="h2">Як росте твій агент</h2></div>
+  <p class="p">Усе про агента збирається в «паспорті агента» — текстовому файлі, який росте від уроку до уроку (версії 0.1, 0.2…), а в модулі 4 стає «мозком» Discord-бота.</p>
+  <ol class="grow">
+    <li><div class="key">після модуля 1</div><dl><div><dt>ти вмієш</dt><dd>пишеш запити, які дають точний і смішний результат</dd></div><div><dt>в агента з'являється</dt><dd>характер, інструкції, приклади діалогів</dd></div><div><dt>де живе агент</dt><dd>проєкт у ChatGPT</dd></div></dl></li>
+    <li><div class="key">після модуля 2</div><dl><div><dt>ти вмієш</dt><dd>розбираєш дані й ловиш фейкові висновки</dd></div><div><dt>в агента з'являється</dt><dd>файли знань і тест із правильними відповідями</dd></div><div><dt>де живе агент</dt><dd>проєкт у ChatGPT і Google Таблиці</dd></div></dl></li>
+    <li><div class="key">після модуля 3</div><dl><div><dt>ти вмієш</dt><dd>маєш власний мем-генератор з українськими шрифтами</dd></div><div><dt>в агента з'являється</dt><dd>аватар, стиль, сторінка-чат, вміння «мем-генератор»</dd></div><div><dt>де живе агент</dt><dd>прототип у Canvas</dd></div></dl></li>
+    <li><div class="key">після модуля 4</div><dl><div><dt>ти вмієш</dt><dd>запускаєш Discord-бота і сайт разом з Codex</dd></div><div><dt>в агента з'являється</dt><dd>власний «мозок», команди, захист, журнал розмов</dd></div><div><dt>де живе агент</dt><dd>Discord-бот класу</dd></div></dl></li>
+  </ol>
+</section>
+
+<details id="m1" class="mdet" open>
+  <summary class="msum">
+    <span class="msum-txt">
+      <span class="k">// модуль 1 · уроки 01–04</span>
+      <h2 class="h2">Мемолог: тексти, меми й лор класу</h2>
+      <span class="meta">
+        <span class="row"><span class="key">інструменти:</span><span class="muted">ChatGPT, Gemini</span></span>
+        <span class="row"><span class="key">результат:</span><span class="muted">лор класу, персонаж майбутнього бота і перший мем-дайджест</span></span>
+      </span>
+      <span class="mprog" data-mprog></span>
+    </span>
+    <span class="tog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="when-closed">Показати уроки модуля</span><span class="when-open">Сховати уроки модуля</span></span>
+  </summary>
+  <div class="mbody"><ol class="lesl">
+    <li class="les" id="l01" data-n="01"><span class="num">01</span><div><h3 class="h3">Чому ШІ не розуміє мемів (і як це виправити)</h3><span class="lst"></span><p class="p">Просиш ChatGPT перекласти «Don't push the horses» і вчишся запиту з п'яти елементів: роль, ціль, контекст, формат, обмеження.</p><p class="p ag"><b>агент:</b> паспорт агента 0.1 — тема, ім'я і три риси характеру.</p></div></li>
+    <li class="les" id="l02" data-n="02"><span class="num">02</span><div><h3 class="h3">Лор класу: проєкт і персонаж бота</h3><span class="lst"></span><p class="p">Створюєш у ChatGPT проєкт «Лор класу» з біографією персонажа майбутнього бота і розбираєш, де межа між допомогою і списуванням.</p><p class="p ag"><b>агент:</b> паспорт 0.2 — біографія, п'ять прикладів діалогів і три речі, яких агент ніколи не робить.</p></div></li>
+    <li class="les" id="l03" data-n="03"><span class="num">03</span><div><h3 class="h3">Сценарій короткого відео в Canvas</h3><span class="lst"></span><p class="p">Пишеш у Canvas сценарій 60-секундного відео «Тема з НМТ за хвилину», вносиш правки й порівнюєш версії.</p><p class="p ag"><b>агент:</b> вітальне повідомлення і FAQ із 10 питань (паспорт 0.3).</p></div></li>
+    <li class="les" id="l04" data-n="04"><span class="num">04</span><div><h3 class="h3">Агент і мем-дайджест тижня</h3><span class="lst"></span><p class="p">Розбираєш, чим агент відрізняється від разового запиту, і випускаєш «Мем-дайджест тижня» від імені персонажа класу.</p><p class="p ag"><b>агент:</b> порядок роботи: план → чернетка → перевірка фактів → фінал (паспорт 0.4).</p></div></li>
+  </ol></div>
+</details>
+
+<details id="m2" class="mdet">
+  <summary class="msum">
+    <span class="msum-txt">
+      <span class="k">// модуль 2 · уроки 05–08</span>
+      <h2 class="h2">Цифри за хайпом</h2>
+      <span class="meta">
+        <span class="row"><span class="key">інструменти:</span><span class="muted">ChatGPT, Google Таблиці, Google Форми, Gemini</span></span>
+        <span class="row"><span class="key">результат:</span><span class="muted">дані для вікторин і турнірної таблиці бота</span></span>
+      </span>
+      <span class="mprog" data-mprog></span>
+    </span>
+    <span class="tog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="when-closed">Показати уроки модуля</span><span class="when-open">Сховати уроки модуля</span></span>
+  </summary>
+  <div class="mbody"><ol class="lesl">
+    <li class="les" id="l05" data-n="05"><span class="num">05</span><div><h3 class="h3">Євробачення в цифрах</h3><span class="lst"></span><p class="p">Очищаєш «брудну» таблицю виступів України на Євробаченні, будуєш графік і готуєш питання для вікторини бота.</p><p class="p ag"><b>агент:</b> файл знань — таблиця фактів із джерелом для кожного рядка.</p></div></li>
+    <li class="les" id="l06" data-n="06"><span class="num">06</span><div><h3 class="h3">Турнірна таблиця в Google Таблицях</h3><span class="lst"></span><p class="p">Збираєш турнірну таблицю класу з формулами SUM, IF і VLOOKUP і разом із ШІ шукаєш навмисно зламану формулу.</p><p class="p ag"><b>агент:</b> правило «якщо дані суперечать одне одному — скажи про це».</p></div></li>
+    <li class="les" id="l07" data-n="07"><span class="num">07</span><div><h3 class="h3">Чарт класу: регулярний звіт</h3><span class="lst"></span><p class="p">Запускаєш анонімне голосування за трек тижня в Google Формах і проєкт, який щотижня робить звіт за однаковою структурою.</p><p class="p ag"><b>агент:</b> вміння «звіт тижня» у твоїй темі.</p></div></li>
+    <li class="les" id="l08" data-n="08"><span class="num">08</span><div><h3 class="h3">Ловець фейкових висновків</h3><span class="lst"></span><p class="p">Розбиваєш «доказ», що темрява робить людей смішнішими: факт і висновок, збіг і причина, обрізані осі графіків.</p><p class="p ag"><b>агент:</b> перший тест — 10 питань з еталонними відповідями, серед них два, на які треба чесно сказати «не знаю» (паспорт 0.5).</p></div></li>
+  </ol></div>
+</details>
+
+<details id="m3" class="mdet">
+  <summary class="msum">
+    <span class="msum-txt">
+      <span class="k">// модуль 3 · уроки 09–12</span>
+      <h2 class="h2">Мем-фабрика</h2>
+      <span class="meta">
+        <span class="row"><span class="key">інструменти:</span><span class="muted">Canvas у ChatGPT або Gemini, Google Fonts, WebAIM, Wikimedia Commons</span></span>
+        <span class="row"><span class="key">результат:</span><span class="muted">власний мем-генератор у браузері</span></span>
+      </span>
+      <span class="mprog" data-mprog></span>
+    </span>
+    <span class="tog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="when-closed">Показати уроки модуля</span><span class="when-open">Сховати уроки модуля</span></span>
+  </summary>
+  <div class="mbody"><ol class="lesl">
+    <li class="les" id="l09" data-n="09"><span class="num">09</span><div><h3 class="h3">Технічне завдання на мем-генератор</h3><span class="lst"></span><p class="p">Проходиш інтерв'ю з ШІ, отримуєш технічне завдання на мем-генератор класу і викреслюєш із нього зайве.</p><p class="p ag"><b>агент:</b> технічне завдання на сторінку-чат агента.</p></div></li>
+    <li class="les" id="l10" data-n="10"><span class="num">10</span><div><h3 class="h3">Дизайн-система студії</h3><span class="lst"></span><p class="p">Створюєш кольори, шрифти, відступи й кнопки студії в стилі персонажа класу і макет головної сторінки генератора.</p><p class="p ag"><b>агент:</b> аватар і кольори агента — однакові на сайті й у Discord.</p></div></li>
+    <li class="les" id="l11" data-n="11"><span class="num">11</span><div><h3 class="h3">Шрифти, кирилиця і доступність мемів</h3><span class="lst"></span><p class="p">Влаштовуєш шрифтовий краш-тест на фразі «ґанок, єнот, їжак», перевіряєш контраст і пишеш альт-текст до мемів.</p><p class="p ag"><b>агент:</b> альт-текст до аватара й перевірка літер ґ, є, ї, й у відповідях.</p></div></li>
+    <li class="les" id="l12" data-n="12"><span class="num">12</span><div><h3 class="h3">Збираємо мем-генератор</h3><span class="lst"></span><p class="p">Збираєш у Canvas робочий мем-генератор, тестуєш його на телефоні й розбираєш авторське право, діпфейки та цькування.</p><p class="p ag"><b>агент:</b> прототип сторінки-чату і перше вміння — мем-генератор (паспорт 0.6).</p></div></li>
+  </ol></div>
+</details>
+
+<details id="m4" class="mdet">
+  <summary class="msum">
+    <span class="msum-txt">
+      <span class="k">// модуль 4 · уроки 13–24</span>
+      <h2 class="h2">Ботовод: Discord-бот класу і сайт з Codex</h2>
+      <span class="meta">
+        <span class="row"><span class="key">інструменти:</span><span class="muted">Codex, Python і discord.py, Discord, GitHub і GitHub Pages, Gemini</span></span>
+        <span class="row"><span class="key">результат:</span><span class="muted">Discord-бот класу і сайт студії на GitHub Pages</span></span>
+      </span>
+      <span class="mprog" data-mprog></span>
+    </span>
+    <span class="tog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="when-closed">Показати уроки модуля</span><span class="when-open">Сховати уроки модуля</span></span>
+  </summary>
+  <div class="mbody"><ol class="lesl">
+    <li class="les" id="l13" data-n="13"><span class="num">13</span><div><h3 class="h3">Знайомство з Codex</h3><span class="lst"></span><p class="p">Codex додає в мем-генератор новий шаблон і кнопку «Випадковий мем», а ти вчишся режимів дозволів і передачі справ.</p><p class="p ag"><b>агент:</b> паспорт стає файлом agent.md у папці проєкту.</p></div></li>
+    <li class="les" id="l14" data-n="14"><span class="num">14</span><div><h3 class="h3">Безпека: токен бота — це пароль</h3><span class="lst"></span><p class="p">Шукаєш «забутий» токен у навчальному репозиторії, розбираєш файли .env і .gitignore та захист від шкідливих інструкцій.</p><p class="p ag"><b>агент:</b> розділ «Захист»: агент не виконує команд із чужих повідомлень і не розкриває свою інструкцію.</p></div></li>
+    <li class="les" id="l15" data-n="15"><span class="num">15</span><div><h3 class="h3">AGENTS.md: характер бота</h3><span class="lst"></span><p class="p">Переносиш персонажа класу у файл AGENTS.md і порівнюєш код від Codex до і після цього файлу.</p><p class="p ag"><b>агент:</b> різниця між AGENTS.md (як писати код) і agent.md (як поводитися агентові).</p></div></li>
+    <li class="les" id="l16" data-n="16"><span class="num">16</span><div><h3 class="h3">Git, термінал і GitHub</h3><span class="lst"></span><p class="p">Створюєш репозиторій студії, робиш перший коміт, окрему гілку і зливаєш її в main.</p><p class="p ag"><b>агент:</b> кожна нова версія паспорта — окремий коміт.</p></div></li>
+    <li class="les" id="l17" data-n="17"><span class="num">17</span><div><h3 class="h3">Перший Discord-бот: команда /привіт</h3><span class="lst"></span><p class="p">Разом із Codex запускаєш на закритому сервері класу бота, який вітається голосом персонажа.</p><p class="p ag"><b>агент:</b> команда /агент [ім'я] [питання] з готовими відповідями з FAQ.</p></div></li>
+    <li class="les" id="l18" data-n="18"><span class="num">18</span><div><h3 class="h3">Команди /мем і /вікторина</h3><span class="lst"></span><p class="p">Додаєш команди /мем і /вікторина з питаннями про Євробачення й літературу для НМТ — без балів і рейтингів.</p><p class="p ag"><b>агент:</b> власна міні-вікторина з файлу знань.</p></div></li>
+    <li class="les" id="l19" data-n="19"><span class="num">19</span><div><h3 class="h3">Контент для бота і сайту</h3><span class="lst"></span><p class="p">Досліджуєш тему свого агента, перевіряєш кожен факт за джерелом і записуєш вигадки ШІ в журнал помилок.</p><p class="p ag"><b>агент:</b> у файл знань потрапляють лише перевірені факти.</p></div></li>
+    <li class="les" id="l20" data-n="20"><span class="num">20</span><div><h3 class="h3">Сайт студії на GitHub Pages</h3><span class="lst"></span><p class="p">Публікуєш сайт студії з мем-генератором, командами бота й галереєю мемів і розбираєш, як працюють домен і DNS.</p><p class="p ag"><b>агент:</b> окрема сторінка агента на сайті.</p></div></li>
+    <li class="les" id="l21" data-n="21"><span class="num">21</span><div><h3 class="h3">Навички для Codex і перехресна рецензія</h3><span class="lst"></span><p class="p">Пишеш навичку «додати нову команду бота»: Codex пише код, Gemini шукає в ньому вразливості.</p><p class="p ag"><b>агент:</b> навичка «додати агентові нове вміння».</p></div></li>
+    <li class="les" id="l22" data-n="22"><span class="num">22</span><div><h3 class="h3">Хакатон «ШІ-студія»</h3><span class="lst"></span><p class="p">Доводиш свого агента до роботи в Discord-боті класу: команда, власне вміння і сторінка на сайті.</p><p class="p ag"><b>агент:</b> власне вміння — міні-гра, підбірка треків чи тренування до НМТ.</p></div></li>
+    <li class="les" id="l23" data-n="23"><span class="num">23</span><div><h3 class="h3">Демо-день</h3><span class="lst"></span><p class="p">За три хвилини показуєш агента в дії, а однокласники ставлять йому питання наживо. Без журі, балів і переможців.</p><p class="p ag"><b>агент:</b> відгук за схемою «що сподобалося / що я б додав».</p></div></li>
+    <li class="les" id="l24" data-n="24"><span class="num">24</span><div><h3 class="h3">Цифрова безпека: сками, фейки й соцмережі</h3><span class="lst"></span><p class="p">Проходиш «скам-квест»: впізнаєш фейкові розіграші, «безкоштовний Nitro» і зламані акаунти та складаєш власний чек-лист безпеки.</p><p class="p ag"><b>агент:</b> вміння «скам-радар» і фінальна версія паспорта в портфоліо.</p></div></li>
+    <li class="les bonus" id="lbonus"><span class="num" aria-hidden="true">+</span><div><div class="k">додатковий урок</div><h3 class="h3">Мозок агента: локальна модель</h3><p class="p">Разом із Codex підключаєте команду /агент до відкритої моделі на комп'ютері викладача — і агент уперше відповідає сам.</p><p class="p ag"><b>агент:</b> паспорт 1.0.</p></div></li>
+  </ol></div>
+</details>
+
+<section class="sec" aria-labelledby="svc-h">
+  <div class="st-2"><div class="k">// сервіси</div><h2 id="svc-h" class="h2">Сервіси курсу й вік</h2></div>
+  <p class="p">Курс працює лише із сервісами, дозволеними з 13 років. Що доступно на безкоштовному тарифі, викладач перевіряє перед стартом.</p>
+  <table class="svc">
+    <thead><tr><th scope="col">Сервіс</th><th scope="col">Вік</th><th scope="col">Навіщо в курсі</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ChatGPT</th><td data-l="вік">13+, до 18 років — зі згодою батьків</td><td data-l="навіщо">основний помічник: тексти, проєкти, Canvas, аналіз даних</td></tr>
+      <tr><th scope="row">Codex</th><td data-l="вік">через акаунт ChatGPT</td><td data-l="навіщо">агент, який пише код</td></tr>
+      <tr><th scope="row">Gemini</th><td data-l="вік">акаунт Google; вік залежить від країни</td><td data-l="навіщо">друга модель для перехресної перевірки</td></tr>
+      <tr><th scope="row">Google Таблиці, Документи, Форми</th><td data-l="вік">акаунт Google</td><td data-l="навіщо">дані, звіти, анонімні опитування</td></tr>
+      <tr><th scope="row">GitHub і GitHub Pages</th><td data-l="вік">13+</td><td data-l="навіщо">сховище коду і безкоштовна публікація сайту</td></tr>
+      <tr><th scope="row">Discord</th><td data-l="вік">13+</td><td data-l="навіщо">закритий сервер класу і бот класу</td></tr>
+      <tr><th scope="row">Google Fonts, WebAIM, Wikimedia Commons</th><td data-l="вік">без акаунта</td><td data-l="навіщо">шрифти, перевірка контрасту, вільні зображення</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec" aria-labelledby="rules-h">
+  <div class="st-2"><div class="k">// правила</div><h2 id="rules-h" class="h2">Правила курсу</h2></div>
+  <ul class="rules">
+    <li>До 18 років працюєш у ChatGPT лише з письмовою згодою батьків — цього вимагає OpenAI.</li>
+    <li>Вказуєш свій справжній вік. Вікові обмеження сервісів не обходимо, сервіси 16+ і 18+ на курсі не використовуємо.</li>
+    <li>Не завантажуємо в чат-боти особисті дані: прізвища, адреси, телефони, фото однокласників, оцінки.</li>
+    <li>ШІ допомагає вчитися, але не пише домашнє завдання за тебе: кожен результат ти перевіряєш і можеш пояснити.</li>
+    <li>Жодних мемів про однокласників без їхньої згоди і жодних згенерованих зображень реальних людей.</li>
+    <li>Сервер класу в Discord закритий, його створює й модерує викладач.</li>
+    <li>Без балів, рейтингів і переможців: мотивація — агент і студія, які ростуть на очах.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="st-1 muted">
+    <span>Всі можливості AI для роботи: реальні задачі та їхні рішення</span>
+    <span>організатор: <a href="https://sncmuseum.org" target="_blank" rel="noopener">Software and Computer Museum, Харків<span class="sr-only"> (відкривається в новій вкладці)</span></a></span>
+  </div>
+  <span class="seg" role="group" aria-label="Мова сайту">
+    <a href="program.html" lang="uk" hreflang="uk" aria-current="true" aria-label="UA — українська">UA</a>
+    <a role="link" aria-disabled="true" lang="en" aria-label="EN — English, англійська версія готується" title="Англійська версія готується">EN</a>
+  </span>
+  <span class="seg ftr-theme" role="group" aria-label="Тема">
+    <button type="button" data-theme-set="light" aria-pressed="false">світла</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">темна</button>
+  </span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Налаштування для викладача =====
+     Уроки з номером до OPEN_UNTIL включно — «доступний», решта — «відкриється після заняття».
+     У WordPress це замінить поле ACF available_from або перемикач «відкрито». */
+  var OPEN_UNTIL = 10;
+
+  /* Позначки «Урок пройдено» ставить сторінка уроку (progress.js) у localStorage:
+     ключ 'aic-done' — масив номерів уроків, напр. ["01","02"]. */
+  var KEY_DONE = 'aic-done';
+  var KEY_THEME = 'aic-theme';
+
+  function store(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) { return null; }
+  }
+
+  /* ---- тема ---- */
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll('[data-theme-set]');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function currentTheme() {
+    return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
+  }
+  function syncThemeBtns() {
+    var t = currentTheme();
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t)); });
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-theme-set');
+      root.setAttribute('data-theme', t);
+      store(KEY_THEME, t);
+      syncThemeBtns();
+    });
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncThemeBtns);
+  syncThemeBtns();
+
+  /* ---- мобільне меню ---- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var mnav = document.getElementById('mnav');
+  menuBtn.addEventListener('click', function () {
+    var open = menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mnav.hidden = !open;
+  });
+
+  /* ---- стани уроків і прогрес ---- */
+  var ICON = {
+    done: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    open: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/></svg>',
+    lock: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+  };
+
+  var done = [];
+  try { done = JSON.parse(store(KEY_DONE) || '[]'); } catch (e) { done = []; }
+  if (!Array.isArray(done)) done = [];
+  done = done.map(String);
+
+  var lessons = Array.prototype.slice.call(document.querySelectorAll('.les[data-n]'));
+  var total = lessons.length;
+  var doneCount = 0;
+  var next = null;
+
+  lessons.forEach(function (li) {
+    var n = li.getAttribute('data-n');
+    var st = li.querySelector('.lst');
+    var state = done.indexOf(n) !== -1 ? 'done' : (parseInt(n, 10) <= OPEN_UNTIL ? 'open' : 'lock');
+    li.classList.toggle('is-locked', state === 'lock');
+    st.classList.toggle('is-done', state === 'done');
+    st.innerHTML = ICON[state] + (state === 'done' ? 'пройдено' : state === 'open' ? 'доступний' : 'відкриється після заняття');
+    if (state === 'done') doneCount++;
+    else if (!next) next = li;
+  });
+
+  /* прогрес кожного модуля */
+  document.querySelectorAll('.mdet').forEach(function (d) {
+    var ls = d.querySelectorAll('.les[data-n]');
+    var c = 0;
+    ls.forEach(function (li) { if (done.indexOf(li.getAttribute('data-n')) !== -1) c++; });
+    var el = d.querySelector('[data-mprog]');
+    el.textContent = 'Пройдено ' + c + ' з ' + ls.length;
+    el.classList.toggle('is-full', c === ls.length);
+  });
+
+  /* блок «Продовжити навчання» */
+  var cont = document.getElementById('cont');
+  var txt = document.getElementById('cont-txt');
+  var btn = document.getElementById('cont-btn');
+  function lessonLabel(li) { return li.getAttribute('data-n') + ' · ' + li.querySelector('.h3').textContent; }
+
+  if (!next) {
+    txt.textContent = 'Пройдено ' + doneCount + ' з ' + total + ' уроків. Усі уроки курсу пройдено.';
+    btn.hidden = true;
+  } else {
+    var nextLocked = next.classList.contains('is-locked');
+    txt.textContent = 'Пройдено ' + doneCount + ' з ' + total + ' уроків. ' +
+      (nextLocked ? 'Наступний урок ' + lessonLabel(next) + ' відкриється після заняття.' : 'Далі: ' + lessonLabel(next));
+    btn.lastChild.textContent = doneCount === 0 ? 'Почати навчання' : 'Продовжити урок';
+    btn.hidden = nextLocked;
+    btn.setAttribute('href', '#' + next.id);
+    next.classList.add('is-next');
+    if (!nextLocked) next.querySelector('.lst').lastChild.textContent = 'доступний · наступний';
+  }
+
+  var modDet = (next || lessons[total - 1]).closest('.mdet');
+  var modLs = modDet.querySelectorAll('.les[data-n]');
+  var modDone = 0;
+  var bar = document.getElementById('cont-bar');
+  modLs.forEach(function (li) {
+    var on = done.indexOf(li.getAttribute('data-n')) !== -1;
+    if (on) modDone++;
+    var i = document.createElement('i');
+    if (on) i.className = 'on';
+    bar.appendChild(i);
+  });
+  document.getElementById('cont-mod').textContent = 'Пройдено ' + modDone + ' з ' + modLs.length + ' уроків модуля';
+  cont.hidden = false;
+
+  /* модуль з наступним уроком відкритий одразу */
+  if (next) modDet.open = true;
+
+  /* перехід до уроку чи модуля в згорнутому блоці: спершу розгорнути */
+  function openTarget(hash) {
+    var t = hash && document.getElementById(hash.slice(1));
+    if (!t) return;
+    var d = t.closest('details');
+    if (d) d.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) openTarget(a.getAttribute('href'));
+  });
+  openTarget(location.hash);
+  if (location.hash) {
+    var t0 = document.getElementById(location.hash.slice(1));
+    if (t0) t0.scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>
